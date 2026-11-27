@@ -1,0 +1,435 @@
+{
+  "pr": "https://github.com/unslothai/unsloth/pull/20033",
+  "base": "96070e94382533d924c730346d99a4d241d13e60",
+  "head": "ffcd2568e961f6386c64c4c354112fb8816be994",
+  "expect": "Rounded upload overlay matches the rounded avatar; image baseline gap disappears for both shapes.",
+  "scene": "Repository smoke-settings.html real dialog with fixture API responses",
+  "browser": "Chromium 156",
+  "viewport": [
+    1200,
+    950
+  ],
+  "facts": {
+    "before": [
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": false,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": false,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": false,
+        "photo": false
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": false,
+        "photo": false
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": true,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 132.75
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": true,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": true,
+        "photo": false
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": true,
+        "photo": false
+      }
+    ],
+    "after": [
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": false,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "22%",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": false,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": false,
+        "photo": false
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "22%",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": false,
+        "photo": false
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": true,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "22%",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": true,
+        "photo": true
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "3.35544e+07px",
+        "overlayRadius": "3.35544e+07px",
+        "opacity": "1",
+        "shape": "circle",
+        "dark": true,
+        "photo": false
+      },
+      {
+        "button": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatar": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "overlay": {
+          "x": 366,
+          "y": 182.25,
+          "width": 128,
+          "height": 128
+        },
+        "avatarRadius": "22%",
+        "overlayRadius": "22%",
+        "opacity": "1",
+        "shape": "rounded",
+        "dark": true,
+        "photo": false
+      }
+    ]
+  },
+  "verified": "All 8 fixed cases have identical avatar/overlay/button rectangles and radii; inspected before-after.png. Base uploaded overlay height 132.75 vs avatar 128; fixed 128."
+}
