@@ -30,6 +30,10 @@ function audioContextConstructor(): AudioContextConstructor | null {
   return scope.AudioContext ?? scope.webkitAudioContext ?? null;
 }
 
+export function cancelChimePreview(): void {
+  previewVersion++;
+}
+
 // Turning the switch back on replaces a preview still waiting for audio.
 // Actual approvals each supply their own independent pending check.
 function latestPreview(): () => boolean {
