@@ -398,11 +398,25 @@ test("separate approvals that are both still waiting each chime after audio wake
   assert.equal(audio.suspends, 1);
 });
 
+test("disabling sound while the approval preview wakes cancels it", async () => {
+  const { chimeModule, store, audio } = await load({ chime: true });
+  const unblock = blockPlayback(audio);
+  const pending = chimeModule.playApprovalChime();
+  store.useChatPreferencesStore.getState().setChimeWhenApprovalNeeded(false);
+  unblock();
+  await pending;
+  assert.equal(audio.notes, 0);
+  assert.equal(audio.suspends, 1);
+});
+
 test("turning sound back on while a preview wakes only plays the latest preview", async () => {
-  const { chimeModule, audio } = await load({});
+  const { chimeModule, store, audio } = await load({ chime: true });
+  const { setChimeWhenApprovalNeeded } = store.useChatPreferencesStore.getState();
   const unblock = blockPlayback(audio);
   const first = chimeModule.playApprovalChime();
+  setChimeWhenApprovalNeeded(false);
   mock.timers.tick(100);
+  setChimeWhenApprovalNeeded(true);
   const latest = chimeModule.playApprovalChime();
   unblock();
   await Promise.all([first, latest]);
