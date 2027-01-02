@@ -664,6 +664,41 @@ async function finishPatterns(audio: Audio) {
   await new Promise((resolve) => setImmediate(resolve));
 }
 
+for (const kind of ["approval", "reply"]) {
+  for (const delay of ["wake", "opposite chime"]) {
+    for (const reenable of [false, true]) {
+      const action = reenable ? "cycling" : "disabling";
+      test(`${action} the ${kind} preview during ${delay} keeps the other preview`, async () => {
+        const { audio, store } = await load(ALERTS_OFF);
+        const { playApprovalChime, playReplyChime } = await loadChimes();
+        const { setChimeWhenReplyFinishes, setChimeWhenApprovalNeeded } = store.getState();
+        const reply = kind === "reply";
+        const setSound = reply ? setChimeWhenReplyFinishes : setChimeWhenApprovalNeeded;
+        const preview = reply ? playReplyChime : playApprovalChime;
+        const other = reply ? playApprovalChime : playReplyChime;
+        const up = [880, 1318.51];
+        setChimeWhenReplyFinishes(true);
+        setChimeWhenApprovalNeeded(true);
+
+        let wake = () => {};
+        if (delay === "wake") audio.wake = new Promise((resolve) => { wake = resolve; });
+        const kept = other();
+        if (delay === "opposite chime") await kept;
+        const pending = preview();
+        setSound(false);
+        if (reenable) setSound(true);
+        const newest = reenable ? preview() : undefined;
+        wake();
+        await finishPatterns(audio);
+        await Promise.all([kept, pending, newest]);
+        const expected = reply ? up : REPLY_CHIME;
+        const extra = reenable ? (reply ? REPLY_CHIME : up) : [];
+        assert.deepEqual(audio.notes, [...expected, ...extra]);
+      });
+    }
+  }
+}
+
 for (const first of ["approval", "reply"]) {
   test(`both previews play during audio wake, ${first} first`, async () => {
     const { audio } = await load(ALERTS_OFF);

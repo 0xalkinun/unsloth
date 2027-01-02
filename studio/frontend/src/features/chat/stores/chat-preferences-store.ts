@@ -2,6 +2,7 @@
 // Copyright 2026-present the Unsloth AI Inc. team. All rights reserved. See /studio/LICENSE.AGPL-3.0
 
 import { create } from "zustand";
+import { cancelChimePreview } from "../utils/approval-chime.ts";
 import { adoptCurrentDraft } from "../utils/composer-draft.ts";
 import { persist } from "zustand/middleware";
 import { accountTransitionPending } from "../../../lib/account-transition.ts";
@@ -284,4 +285,8 @@ useChatPreferencesStore.persist?.onFinishHydration((state) => {
 // Not in the setter: another window's switch rehydrates, which skips setters.
 useChatPreferencesStore.subscribe((state, prev) => {
   if (state.shareComposerDraft && !prev.shareComposerDraft) adoptCurrentDraft();
+  if (prev.chimeWhenReplyFinishes && !state.chimeWhenReplyFinishes)
+    cancelChimePreview("reply");
+  if (prev.chimeWhenApprovalNeeded && !state.chimeWhenApprovalNeeded)
+    cancelChimePreview("approval");
 });

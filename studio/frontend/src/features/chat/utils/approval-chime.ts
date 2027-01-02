@@ -38,6 +38,10 @@ function audioContextConstructor(): AudioContextConstructor | null {
   return scope.AudioContext ?? scope.webkitAudioContext ?? null;
 }
 
+export function cancelChimePreview(kind: keyof typeof previewVersion): void {
+  previewVersion[kind]++;
+}
+
 // Turning a switch back on replaces only its own pending preview.
 // Actual alerts each supply their own independent pending check.
 function latestPreview(kind: keyof typeof previewVersion): () => boolean {
