@@ -127,14 +127,24 @@ function publish(now: number): void {
 // on before the module loads, the audio wakes, or the native send completes.
 let chimeVersion = 0;
 let notificationVersion = 0;
-useChatPreferencesStore.subscribe((next, previous) => {
-  if (next.chimeWhenApprovalNeeded !== previous.chimeWhenApprovalNeeded) chimeVersion++;
-  if (next.notifyWhenApprovalNeeded !== previous.notifyWhenApprovalNeeded) notificationVersion++;
-});
+let watchingPreferences = false;
+
+function watchAlertPreferences(): void {
+  if (watchingPreferences) return;
+  useChatPreferencesStore.subscribe((next, previous) => {
+    if (next.chimeWhenApprovalNeeded !== previous.chimeWhenApprovalNeeded)
+      chimeVersion++;
+    if (next.notifyWhenApprovalNeeded !== previous.notifyWhenApprovalNeeded)
+      notificationVersion++;
+  });
+  watchingPreferences = true;
+}
 
 // The chime and the system notification are opt in (Settings > Chat). Their module, with its
 // strings, loads only once one is on and a call settles.
 function alertApprovalNeeded(keys: readonly string[]): void {
+  // Subscribe before the first snapshot, after the chat import cycle has settled.
+  watchAlertPreferences();
   const { chimeWhenApprovalNeeded, notifyWhenApprovalNeeded } =
     useChatPreferencesStore.getState();
   const chime = chimeWhenApprovalNeeded ? chimeVersion : null;
