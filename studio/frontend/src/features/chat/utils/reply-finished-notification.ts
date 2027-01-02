@@ -20,9 +20,7 @@ let round = 0;
 
 // Re-enabling sound previews it. Never replay a reply from before the switch changed.
 let chimeVersion = 0;
-useChatPreferencesStore.subscribe((next, previous) => {
-  if (next.chimeWhenReplyFinishes !== previous.chimeWhenReplyFinishes) chimeVersion++;
-});
+let watchingChime = false;
 
 function browserNotificationApi(): typeof Notification | null {
   if (typeof window === "undefined" || !("Notification" in window)) {
@@ -61,6 +59,14 @@ export function notifyReplyFinished(): void {
   const notify = notifyWhenReplyFinishes && windowIsInBackground();
   if (!chimeWhenReplyFinishes && !notify) {
     return;
+  }
+  // The chat import cycle may still be initializing the store at module load.
+  // Watch from the first eligible reply, before it can start waiting.
+  if (chimeWhenReplyFinishes && !watchingChime) {
+    useChatPreferencesStore.subscribe((next, previous) => {
+      if (next.chimeWhenReplyFinishes !== previous.chimeWhenReplyFinishes) chimeVersion++;
+    });
+    watchingChime = true;
   }
   const finished = round;
   const chime = chimeWhenReplyFinishes ? chimeVersion : null;
